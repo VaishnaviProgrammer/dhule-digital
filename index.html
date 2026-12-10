@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d3a">
+<title>Dhule Digital | आपलं धुळे, डिजिटल धुळे!</title>
+<style>
+:root {
+--navy:#101d3a;
+--gold:#e8b94f;
+--cream:#fffaf0;
+--white:#ffffff;
+}
+* {box-sizing:border-box}
+body {
+margin:0;
+font-family:Arial,sans-serif;
+background:#f5f6fa;
+color:#17233d;
+}
+header {
+background:var(--navy);
+color:white;
+padding:18px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+}
+.logo {font-size:23px;font-weight:bold;color:var(--gold)}
+.logo small {display:block;font-size:11px;color:white;font-weight:normal}
+select,button,input,textarea {
+font:inherit;
+padding:11px;
+border-radius:7px;
+border:1px solid #ddd;
+}
+header select {max-width:130px}
+.hero {
+background:linear-gradient(135deg,#101d3a,#243d69);
+color:white;
+text-align:center;
+padding:55px 18px;
+}
+.hero h1 {font-size:34px;margin:0 0 12px}
+.hero h1 span {color:var(--gold)}
+.hero p {line-height:1.6;color:#e4e8f2}
+.search {
+max-width:550px;
+display:flex;
+margin:25px auto 0;
+gap:8px;
+}
+.search input {flex:1;min-width:0}
+button {
+background:var(--gold);
+color:#17233d;
+border:0;
+font-weight:bold;
+cursor:pointer;
+}
+.container {max-width:1050px;margin:auto;padding:28px 16px}
+h2 {color:var(--navy)}
+.categories {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+gap:12px;
+}
+.category {
+background:white;
+padding:18px 8px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 2px 10px #0000000b;
+cursor:pointer;
+border:1px solid #eee;
+}
+.category .emoji {font-size:27px}
+.category p {margin:8px 0 0;font-weight:bold}
+.businesses {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+.business {
+background:white;
+border-radius:12px;
+padding:18px;
+box-shadow:0 2px 12px #0000000b;
+}
+.business h3 {color:var(--navy);margin-top:0}
+.business a {color:#173d80;text-decoration:none;font-weight:bold}
+.tag {
+display:inline-block;
+background:#fff1cf;
+color:#76510b;
+padding:5px 9px;
+border-radius:20px;
+font-size:12px;
+}
+.form-box {
+background:white;
+padding:22px;
+border-radius:13px;
+max-width:650px;
+box-shadow:0 2px 12px #0000000b;
+}
+.form-box input,.form-box textarea,.form-box select {
+display:block;
+width:100%;
+margin:10px 0;
+}
+.form-box button {width:100%;padding:14px}
+.note {font-size:13px;color:#666;line-height:1.5}
+footer {
+background:var(--navy);
+color:white;
+text-align:center;
+padding:25px 15px;
+margin-top:25px;
+}
+footer span {color:var(--gold)}
+@media(max-width:500px) {
+.hero h1 {font-size:27px}
+.search {flex-direction:column}
+header {justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+DHULE DIGITAL
+<small>आपलं धुळे, डिजिटल धुळे!</small>
+</div>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="mr">मराठी</option>
+<option value="hi">हिन्दी</option>
+</select>
+</header>
+
+<section class="hero">
+<h1 id="heading">Discover <span>Dhule</span> Locally!</h1>
+<p id="subtitle">Find local shops, services, food, jobs and more in Dhule District.</p>
+<div class="search">
+<input id="searchInput" placeholder="Search shops, services or businesses...">
+<button onclick="searchBusinesses()" id="searchBtn">Search</button>
+</div>
+</section>
+
+<main class="container">
+<h2 id="categoryHeading">Explore Categories</h2>
+<div class="categories" id="categories">
+<div class="category" onclick="filterCategory('Shopping')"><div class="emoji">🛍️</div><p id="cat1">Shopping</p></div>
+<div class="category" onclick="filterCategory('Food')"><div class="emoji">🍽️</div><p id="cat2">Food & Hotels</p></div>
+<div class="category" onclick="filterCategory('Education')"><div class="emoji">🎓</div><p id="cat3">Education</p></div>
+<div class="category" onclick="filterCategory('Healthcare')"><div class="emoji">🏥</div><p id="cat4">Healthcare</p></div>
+<div class="category" onclick="filterCategory('Services')"><div class="emoji">🔧</div><p id="cat5">Services</p></div>
+<div class="category" onclick="filterCategory('Jobs')"><div class="emoji">💼</div><p id="cat6">Jobs</p></div>
+<div class="category" onclick="filterCategory('Agriculture')"><div class="emoji">🌾</div><p id="cat7">Agriculture</p></div>
+<div class="category" onclick="filterCategory('Property')"><div class="emoji">🏠</div><p id="cat8">Property</p></div>
+</div>
+
+<h2 id="businessHeading" style="margin-top:35px">Local Business Directory</h2>
+<p class="note" id="demoNote">Demo section: real businesses will appear after verified registration and approval.</p>
+<div class="businesses" id="businessList">
+<div class="business">
+<span class="tag">Demo</span>
+<h3>Example Shop</h3>
+<p>Shopping • Dhule</p>
+<p class="note">Sample listing – not a real business.</p>
+</div>
+<div class="business">
+<span class="tag">Demo</span>
+<h3>Example Food Service</h3>
+<p>Food • Dhule</p>
+<p class="note">Sample listing – not a real business.</p>
+</div>
+</div>
+
+<h2 id="registerHeading" style="margin-top:40px">Register Your Business</h2>
+<div class="form-box">
+<p id="registerIntro">Are you a shop owner or service provider in Dhule District? Submit your details for listing.</p>
+<form id="businessForm">
+<input id="owner" placeholder="Your name" required>
+<input id="businessName" placeholder="Business name" required>
+<select id="businessCategory" required>
+<option value="">Select category</option>
+<option>Shopping</option>
+<option>Food</option>
+<option>Education</option>
+<option>Healthcare</option>
+<option>Services</option>
+<option>Agriculture</option>
+<option>Property</option>
+</select>
+<input id="city" placeholder="Village / City" required>
+<input id="phone" type="tel" placeholder="Mobile number" required>
+<textarea id="description" rows="3" placeholder="Describe your business"></textarea>
+<button type="submit" id="submitBtn">Submit Registration</button>
+</form>
+<p class="note" id="privacyNote">Please submit only details you are comfortable sharing. Your listing is not published automatically.</p>
+<p id="formMessage" role="status"></p>
+</div>
+</main>
+
+<footer>
+<div class="logo">DHULE DIGITAL</div>
+<p id="tagline">आपलं धुळे, डिजिटल धुळे!</p>
+<p>© 2026 Dhule Digital. <span>Made for Dhule.</span></p>
+</footer>
+
+<script>
+const translations = {
+en: {
+heading:'Discover <span>Dhule</span> Locally!',
+subtitle:'Find local shops, services, food, jobs and more in Dhule District.',
+search:'Search',category:'Explore Categories',business:'Local Business Directory',
+register:'Register Your Business',intro:'Are you a shop owner or service provider in Dhule District? Submit your details for listing.',
+owner:'Your name',name:'Business name',city:'Village / City',phone:'Mobile number',
+description:'Describe your business',submit:'Submit Registration',
+privacy:'Please submit only details you are comfortable sharing. Your listing is not published automatically.',
+note:'Demo section: real businesses will appear after verified registration and approval.',
+cats:['Shopping','Food & Hotels','Education','Healthcare','Services','Jobs','Agriculture','Property']
+},
+mr: {
+heading:'आपल्या <span>धुळ्याचा</span> शोध घ्या!',
+subtitle:'धुळे जिल्ह्यातील दुकाने, सेवा, खाद्यपदार्थ, नोकऱ्या आणि बरेच काही शोधा.',
+search:'शोधा',category:'विभाग शोधा',business:'स्थानिक व्यवसाय यादी',
+register:'आपला व्यवसाय नोंदवा',intro:'आपले दुकान किंवा सेवा धुळे जिल्ह्यात आहे? नोंदणीसाठी माहिती भरा.',
+owner:'आपले नाव',name:'व्यवसायाचे नाव',city:'गाव / शहर',phone:'मोबाईल नंबर',
+description:'व्यवसायाची माहिती',submit:'नोंदणी पाठवा',
+privacy:'आपल्याला सार्वजनिक करायची असलेलीच माहिती भरा. नोंदणी आपोआप प्रकाशित होणार नाही.',
+note:'डेमो विभाग: पडताळणी आणि मंजुरीनंतर खरे व्यवसाय दिसतील.',
+cats:['खरेदी','खाद्यपदार्थ','शिक्षण','आरोग्य','सेवा','नोकऱ्या','शेती','मालमत्ता']
+},
+hi: {
+heading:'अपने <span>धुले</span> को खोजें!',
+subtitle:'धुले जिले की दुकानें, सेवाएँ, भोजन, नौकरियाँ और बहुत कुछ खोजें।',
+search:'खोजें',category:'श्रेणियाँ देखें',business:'स्थानीय व्यवसाय सूची',
+register:'अपना व्यवसाय दर्ज करें',intro:'क्या आपकी दुकान या सेवा धुले जिले में है? पंजीकरण के लिए जानकारी भरें।',
+owner:'आपका नाम',name:'व्यवसाय का नाम',city:'गाँव / शहर',phone:'मोबाइल नंबर',
+description:'व्यवसाय का विवरण',submit:'पंजीकरण भेजें',
+privacy:'केवल वही जानकारी दें जिसे आप साझा करना चाहते हैं। पंजीकरण अपने आप प्रकाशित नहीं होगा।',
+note:'डेमो अनुभाग: सत्यापन और मंजूरी के बाद वास्तविक व्यवसाय दिखाई देंगे।',
+cats:['खरीदारी','भोजन','शिक्षा','स्वास्थ्य','सेवाएँ','नौकरियाँ','कृषि','संपत्ति']
+}
+};
+
+function changeLanguage() {
+const lang = translations[document.getElementById('language').value];
+document.getElementById('heading').innerHTML=lang.heading;
+document.getElementById('subtitle').textContent=lang.subtitle;
+document.getElementById('searchBtn').textContent=lang.search;
+document.getElementById('categoryHeading').textContent=lang.category;
+document.getElementById('businessHeading').textContent=lang.business;
+document.getElementById('registerHeading').textContent=lang.register;
+document.getElementById('registerIntro').textContent=lang.intro;
+document.getElementById('owner').placeholder=lang.owner;
+document.getElementById('businessName').placeholder=lang.name;
+document.getElementById('city').placeholder=lang.city;
+document.getElementById('phone').placeholder=lang.phone;
+document.getElementById('description').placeholder=lang.description;
+document.getElementById('submitBtn').textContent=lang.submit;
+document.getElementById('privacyNote').textContent=lang.privacy;
+document.getElementById('demoNote').textContent=lang.note;
+for(let i=1;i<=8;i++) document.getElementById('cat'+i).textContent=lang.cats[i-1];
+}
+
+function filterCategory(category) {
+document.getElementById('searchInput').value=category;
+searchBusinesses();
+}
+
+function searchBusinesses() {
+const query=document.getElementById('searchInput').value.toLowerCase().trim();
+const saved=JSON.parse(localStorage.getItem('dhuleBusinesses')||'[]');
+const list=document.getElementById('businessList');
+const matches=saved.filter(b=>
+(b.name+' '+b.category+' '+b.city+' '+b.description).toLowerCase().includes(query)
+);
+list.innerHTML='';
+if(matches.length===0) {
+list.innerHTML='<p>No approved matching businesses yet. Try another search.</p>';
+return;
+}
+matches.forEach(b=>{
+const card=document.createElement('div');
+card.className='business';
+const title=document.createElement('h3');
+title.textContent=b.name;
+const category=document.createElement('p');
+category.textContent=b.category+' • '+b.city;
+const desc=document.createElement('p');
+desc.textContent=b.description||'';
+card.append(title,category,desc);
+list.appendChild(card);
+});
+}
+
+document.getElementById('businessForm').addEventListener('submit',function(e){
+e.preventDefault();
+const phone=document.getElementById('phone').value.trim();
+if(!/^[0-9+\-\s]{10,15}$/.test(phone)){
+document.getElementById('formMessage').textContent='Please enter a valid mobile number.';
+return;
+}
+const record={
+owner:document.getElementById('owner').value.trim(),
+name:document.getElementById('businessName').value.trim(),
+category:document.getElementById('businessCategory').value,
+city:document.getElementById('city').value.trim(),
+phone:phone,
+description:document.getElementById('description').value.trim(),
+status:'Pending'
+};
+const saved=JSON.parse(localStorage.getItem('dhuleBusinesses')||'[]');
+saved.push(record);
+localStorage.setItem('dhuleBusinesses',JSON.stringify(saved));
+document.getElementById('formMessage').textContent='Thank you! Your demo registration has been saved on this device. It has not been sent to the website administrator.';
+this.reset();
+});
+</script>
+</body>
+</html>
