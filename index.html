@@ -448,18 +448,33 @@ async function loadApprovedBusinesses() {
 }
 
 function renderCategories() {
+
+const defaultCategories = [
+  "Shopping",
+  "Food & Hotels",
+  "Education",
+  "Healthcare",
+  "Services",
+  "Jobs",
+  "Agriculture",
+  "Property"
+];
+
+function renderCategories() {
   const categoryList = document.getElementById("categoryList");
   categoryList.replaceChildren();
 
-  const t = translations[currentLanguage];
-  const categories = [...new Set(
-    businesses.map(b => b.category).filter(Boolean)
-  )];
+  const categories = [
+    ...new Set([
+      ...defaultCategories,
+      ...businesses.map(b => b.category).filter(Boolean)
+    ])
+  ];
 
   const allButton = document.createElement("button");
   allButton.className = "category-btn" +
     (selectedCategory === "All" ? " active" : "");
-  allButton.textContent = t.all;
+  allButton.textContent = "All";
   allButton.onclick = () => filterCategory("All");
   categoryList.appendChild(allButton);
 
