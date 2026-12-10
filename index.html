@@ -1,324 +1,585 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d3a">
 <title>Dhule Digital | आपलं धुळे, डिजिटल धुळे!</title>
+<meta name="description" content="Discover local businesses, shops and services in Dhule District.">
 <style>
 :root {
---navy:#101d3a;
---gold:#e8b94f;
---cream:#fffaf0;
---white:#ffffff;
+  --navy: #101c3b;
+  --gold: #e5b84b;
+  --light: #f5f6fa;
+  --white: #ffffff;
+  --text: #202943;
 }
-* {box-sizing:border-box}
+* { box-sizing: border-box; }
 body {
-margin:0;
-font-family:Arial,sans-serif;
-background:#f5f6fa;
-color:#17233d;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
 }
 header {
-background:var(--navy);
-color:white;
-padding:18px 5%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:12px;
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  border-bottom: 5px solid var(--gold);
 }
-.logo {font-size:23px;font-weight:bold;color:var(--gold)}
-.logo small {display:block;font-size:11px;color:white;font-weight:normal}
-select,button,input,textarea {
-font:inherit;
-padding:11px;
-border-radius:7px;
-border:1px solid #ddd;
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--gold);
+  margin-bottom: 8px;
 }
-header select {max-width:130px}
+.tagline { font-size: 16px; margin: 8px 0; }
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  background: white;
+}
+button, .button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.gold-button {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: bold;
+}
+.navy-button {
+  background: var(--navy);
+  color: white;
+}
+select, input {
+  padding: 12px;
+  border: 1px solid #ccd1dc;
+  border-radius: 7px;
+  font-size: 15px;
+}
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
 .hero {
-background:linear-gradient(135deg,#101d3a,#243d69);
-color:white;
-text-align:center;
-padding:55px 18px;
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  border-radius: 12px;
+  padding: 35px 18px;
+  margin: 20px 0;
 }
-.hero h1 {font-size:34px;margin:0 0 12px}
-.hero h1 span {color:var(--gold)}
-.hero p {line-height:1.6;color:#e4e8f2}
-.search {
-max-width:550px;
-display:flex;
-margin:25px auto 0;
-gap:8px;
+.hero h1 { color: var(--gold); }
+.search-area {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
 }
-.search input {flex:1;min-width:0}
-button {
-background:var(--gold);
-color:#17233d;
-border:0;
-font-weight:bold;
-cursor:pointer;
+.search-area input {
+  flex: 1;
+  min-width: 200px;
 }
-.container {max-width:1050px;margin:auto;padding:28px 16px}
-h2 {color:var(--navy)}
+.section-title {
+  color: var(--navy);
+  border-left: 5px solid var(--gold);
+  padding-left: 10px;
+  margin-top: 30px;
+}
 .categories {
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
-gap:12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 15px 0;
 }
-.category {
-background:white;
-padding:18px 8px;
-border-radius:12px;
-text-align:center;
-box-shadow:0 2px 10px #0000000b;
-cursor:pointer;
-border:1px solid #eee;
+.category-btn {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--gold);
 }
-.category .emoji {font-size:27px}
-.category p {margin:8px 0 0;font-weight:bold}
-.businesses {
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:15px;
+.category-btn.active {
+  background: var(--navy);
+  color: white;
 }
-.business {
-background:white;
-border-radius:12px;
-padding:18px;
-box-shadow:0 2px 12px #0000000b;
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
 }
-.business h3 {color:var(--navy);margin-top:0}
-.business a {color:#173d80;text-decoration:none;font-weight:bold}
-.tag {
-display:inline-block;
-background:#fff1cf;
-color:#76510b;
-padding:5px 9px;
-border-radius:20px;
-font-size:12px;
+.business-card {
+  background: white;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 2px 9px rgba(0,0,0,.08);
+  border-top: 4px solid var(--gold);
 }
-.form-box {
-background:white;
-padding:22px;
-border-radius:13px;
-max-width:650px;
-box-shadow:0 2px 12px #0000000b;
+.business-card h3 {
+  color: var(--navy);
+  margin-top: 0;
 }
-.form-box input,.form-box textarea,.form-box select {
-display:block;
-width:100%;
-margin:10px 0;
+.business-card p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
-.form-box button {width:100%;padding:14px}
-.note {font-size:13px;color:#666;line-height:1.5}
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+.call-btn {
+  background: var(--navy);
+  color: white;
+}
+.whatsapp-btn {
+  background: #168c51;
+  color: white;
+}
+.info-box {
+  background: white;
+  padding: 22px;
+  margin: 25px 0;
+  border-radius: 10px;
+  text-align: center;
+}
+.status {
+  text-align: center;
+  padding: 15px;
+  color: #555;
+}
 footer {
-background:var(--navy);
-color:white;
-text-align:center;
-padding:25px 15px;
-margin-top:25px;
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 40px;
 }
-footer span {color:var(--gold)}
-@media(max-width:500px) {
-.hero h1 {font-size:27px}
-.search {flex-direction:column}
-header {justify-content:center;text-align:center}
+footer span { color: var(--gold); }
+@media(max-width:600px) {
+  .logo { font-size: 25px; }
+  .hero h1 { font-size: 23px; }
+  .container { padding: 13px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">
-DHULE DIGITAL
-<small>आपलं धुळे, डिजिटल धुळे!</small>
-</div>
-<select id="language" onchange="changeLanguage()">
-<option value="en">English</option>
-<option value="mr">मराठी</option>
-<option value="hi">हिन्दी</option>
-</select>
+  <div class="logo">DHULE DIGITAL</div>
+  <div class="tagline" id="tagline">आपलं धुळे, डिजिटल धुळे!</div>
+  <p id="headerText">Discover Local Businesses in Dhule District</p>
 </header>
 
-<section class="hero">
-<h1 id="heading">Discover <span>Dhule</span> Locally!</h1>
-<p id="subtitle">Find local shops, services, food, jobs and more in Dhule District.</p>
-<div class="search">
-<input id="searchInput" placeholder="Search shops, services or businesses...">
-<button onclick="searchBusinesses()" id="searchBtn">Search</button>
-</div>
-</section>
+<nav>
+  <select id="languageSelect" onchange="changeLanguage()">
+    <option value="en">English</option>
+    <option value="mr">मराठी</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+  <a class="button gold-button" id="registerNav"
+     href="https://docs.google.com/forms/d/e/1FAIpQLScJ0Umh2Dfdl2M3JyuO6m44rr1VQT-UioT-AQVlV6kyrBA2jg/viewform?usp=sharing"
+     target="_blank" rel="noopener">Register Your Business</a>
+</nav>
 
 <main class="container">
-<h2 id="categoryHeading">Explore Categories</h2>
-<div class="categories" id="categories">
-<div class="category" onclick="filterCategory('Shopping')"><div class="emoji">🛍️</div><p id="cat1">Shopping</p></div>
-<div class="category" onclick="filterCategory('Food')"><div class="emoji">🍽️</div><p id="cat2">Food & Hotels</p></div>
-<div class="category" onclick="filterCategory('Education')"><div class="emoji">🎓</div><p id="cat3">Education</p></div>
-<div class="category" onclick="filterCategory('Healthcare')"><div class="emoji">🏥</div><p id="cat4">Healthcare</p></div>
-<div class="category" onclick="filterCategory('Services')"><div class="emoji">🔧</div><p id="cat5">Services</p></div>
-<div class="category" onclick="filterCategory('Jobs')"><div class="emoji">💼</div><p id="cat6">Jobs</p></div>
-<div class="category" onclick="filterCategory('Agriculture')"><div class="emoji">🌾</div><p id="cat7">Agriculture</p></div>
-<div class="category" onclick="filterCategory('Property')"><div class="emoji">🏠</div><p id="cat8">Property</p></div>
-</div>
 
-<h2 id="businessHeading" style="margin-top:35px">Local Business Directory</h2>
-<p class="note" id="demoNote">Demo section: real businesses will appear after verified registration and approval.</p>
-<div class="businesses" id="businessList">
-<div class="business">
-<span class="tag">Demo</span>
-<h3>Example Shop</h3>
-<p>Shopping • Dhule</p>
-<p class="note">Sample listing – not a real business.</p>
-</div>
-<div class="business">
-<span class="tag">Demo</span>
-<h3>Example Food Service</h3>
-<p>Food • Dhule</p>
-<p class="note">Sample listing – not a real business.</p>
-</div>
-</div>
+  <section class="hero">
+    <h1 id="heroTitle">Explore Dhule. Support Local.</h1>
+    <p id="heroText">Find shops, hotels, services and businesses near you.</p>
+    <a class="button gold-button"
+       href="https://docs.google.com/forms/d/e/1FAIpQLScJ0Umh2Dfdl2M3JyuO6m44rr1VQT-UioT-AQVlV6kyrBA2jg/viewform?usp=sharing"
+       target="_blank" rel="noopener" id="heroButton">Add Your Business</a>
+  </section>
 
-<h2 id="registerHeading" style="margin-top:40px">Register Your Business</h2>
-<div class="form-box">
-<h3>Join Dhule Digital!</h3>
-<p>
-Are you a shop owner, business owner or service provider
-in Dhule District? Register your business with us.
-</p>
-<a
-href="https://docs.google.com/forms/d/e/1FAIpQLScJ0Umh2Dfdl2M3JyuO6m44rr1VQT-UioT-AQVlV6kyrBA2jg/viewform?usp=sharing"
-target="_blank"
-rel="noopener noreferrer"
-style="display:block;text-align:center;background:#e8b94f;color:#101d3a;padding:15px;border-radius:8px;text-decoration:none;font-weight:bold;"
->
-Register Your Business
-</a>
-<p class="note">
-Your registration will be reviewed before your business is published.
-</p>
-</div>
+  <h2 class="section-title" id="directoryTitle">Find Local Businesses</h2>
+
+  <div class="search-area">
+    <input type="text" id="searchInput"
+      placeholder="Search business, category or city..."
+      oninput="searchBusinesses()">
+    <button class="navy-button" onclick="searchBusinesses()" id="searchButton">Search</button>
+    <button class="gold-button" onclick="clearSearch()" id="clearButton">Clear</button>
+  </div>
+
+  <h3 id="categoryTitle">Browse Categories</h3>
+  <div class="categories" id="categoryList"></div>
+
+  <div id="businessStatus" class="status">Loading approved businesses...</div>
+  <div id="businessList" class="business-grid"></div>
+
+  <section class="info-box">
+    <h2 id="joinTitle">Are you a local business owner?</h2>
+    <p id="joinText">Register your business and reach more customers in Dhule.</p>
+    <a class="button gold-button"
+       href="https://docs.google.com/forms/d/e/1FAIpQLScJ0Umh2Dfdl2M3JyuO6m44rr1VQT-UioT-AQVlV6kyrBA2jg/viewform?usp=sharing"
+       target="_blank" rel="noopener" id="joinButton">Register Now</a>
+  </section>
+
 </main>
 
 <footer>
-<div class="logo">DHULE DIGITAL</div>
-<p id="tagline">आपलं धुळे, डिजिटल धुळे!</p>
-<p>© 2026 Dhule Digital. <span>Made for Dhule.</span></p>
+  <p><span>DHULE DIGITAL</span></p>
+  <p id="footerText">आपलं धुळे, डिजिटल धुळे!</p>
+  <p>© 2026 Dhule Digital. All Rights Reserved.</p>
 </footer>
 
 <script>
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyUmlvomsW067PVrOfckyF5tK0-UBUWaskmYpBCdrA3FV3ycLDObjGTF55CDf-yE8gu84UhoDY5pIx/pub?gid=1481734290&single=true&output=csv";
+
 const translations = {
-en: {
-heading:'Discover <span>Dhule</span> Locally!',
-subtitle:'Find local shops, services, food, jobs and more in Dhule District.',
-search:'Search',category:'Explore Categories',business:'Local Business Directory',
-register:'Register Your Business',intro:'Are you a shop owner or service provider in Dhule District? Submit your details for listing.',
-owner:'Your name',name:'Business name',city:'Village / City',phone:'Mobile number',
-description:'Describe your business',submit:'Submit Registration',
-privacy:'Please submit only details you are comfortable sharing. Your listing is not published automatically.',
-note:'Demo section: real businesses will appear after verified registration and approval.',
-cats:['Shopping','Food & Hotels','Education','Healthcare','Services','Jobs','Agriculture','Property']
-},
-mr: {
-heading:'आपल्या <span>धुळ्याचा</span> शोध घ्या!',
-subtitle:'धुळे जिल्ह्यातील दुकाने, सेवा, खाद्यपदार्थ, नोकऱ्या आणि बरेच काही शोधा.',
-search:'शोधा',category:'विभाग शोधा',business:'स्थानिक व्यवसाय यादी',
-register:'आपला व्यवसाय नोंदवा',intro:'आपले दुकान किंवा सेवा धुळे जिल्ह्यात आहे? नोंदणीसाठी माहिती भरा.',
-owner:'आपले नाव',name:'व्यवसायाचे नाव',city:'गाव / शहर',phone:'मोबाईल नंबर',
-description:'व्यवसायाची माहिती',submit:'नोंदणी पाठवा',
-privacy:'आपल्याला सार्वजनिक करायची असलेलीच माहिती भरा. नोंदणी आपोआप प्रकाशित होणार नाही.',
-note:'डेमो विभाग: पडताळणी आणि मंजुरीनंतर खरे व्यवसाय दिसतील.',
-cats:['खरेदी','खाद्यपदार्थ','शिक्षण','आरोग्य','सेवा','नोकऱ्या','शेती','मालमत्ता']
-},
-hi: {
-heading:'अपने <span>धुले</span> को खोजें!',
-subtitle:'धुले जिले की दुकानें, सेवाएँ, भोजन, नौकरियाँ और बहुत कुछ खोजें।',
-search:'खोजें',category:'श्रेणियाँ देखें',business:'स्थानीय व्यवसाय सूची',
-register:'अपना व्यवसाय दर्ज करें',intro:'क्या आपकी दुकान या सेवा धुले जिले में है? पंजीकरण के लिए जानकारी भरें।',
-owner:'आपका नाम',name:'व्यवसाय का नाम',city:'गाँव / शहर',phone:'मोबाइल नंबर',
-description:'व्यवसाय का विवरण',submit:'पंजीकरण भेजें',
-privacy:'केवल वही जानकारी दें जिसे आप साझा करना चाहते हैं। पंजीकरण अपने आप प्रकाशित नहीं होगा।',
-note:'डेमो अनुभाग: सत्यापन और मंजूरी के बाद वास्तविक व्यवसाय दिखाई देंगे।',
-cats:['खरीदारी','भोजन','शिक्षा','स्वास्थ्य','सेवाएँ','नौकरियाँ','कृषि','संपत्ति']
-}
+  en: {
+    headerText: "Discover Local Businesses in Dhule District",
+    heroTitle: "Explore Dhule. Support Local.",
+    heroText: "Find shops, hotels, services and businesses near you.",
+    heroButton: "Add Your Business",
+    directoryTitle: "Find Local Businesses",
+    searchPlaceholder: "Search business, category or city...",
+    searchButton: "Search",
+    clearButton: "Clear",
+    categoryTitle: "Browse Categories",
+    joinTitle: "Are you a local business owner?",
+    joinText: "Register your business and reach more customers in Dhule.",
+    joinButton: "Register Now",
+    registerNav: "Register Your Business",
+    loading: "Loading approved businesses...",
+    empty: "No approved businesses found.",
+    error: "Unable to load businesses. Please try again later.",
+    noResults: "No matching businesses found.",
+    call: "Call Now",
+    whatsapp: "WhatsApp",
+    all: "All"
+  },
+  mr: {
+    headerText: "धुळे जिल्ह्यातील स्थानिक व्यवसाय शोधा",
+    heroTitle: "आपलं धुळे, डिजिटल धुळे!",
+    heroText: "तुमच्या जवळील दुकाने, हॉटेल्स आणि सेवा शोधा.",
+    heroButton: "तुमचा व्यवसाय जोडा",
+    directoryTitle: "स्थानिक व्यवसाय शोधा",
+    searchPlaceholder: "व्यवसाय, प्रकार किंवा शहर शोधा...",
+    searchButton: "शोधा",
+    clearButton: "पुसून टाका",
+    categoryTitle: "व्यवसायाचे प्रकार",
+    joinTitle: "तुमचा स्थानिक व्यवसाय आहे का?",
+    joinText: "तुमचा व्यवसाय नोंदवा आणि अधिक ग्राहकांपर्यंत पोहोचा.",
+    joinButton: "आता नोंदणी करा",
+    registerNav: "व्यवसाय नोंदणी",
+    loading: "मंजूर व्यवसाय लोड होत आहेत...",
+    empty: "सध्या कोणतेही मंजूर व्यवसाय उपलब्ध नाहीत.",
+    error: "व्यवसाय लोड करता आले नाहीत. कृपया पुन्हा प्रयत्न करा.",
+    noResults: "जुळणारे व्यवसाय सापडले नाहीत.",
+    call: "फोन करा",
+    whatsapp: "व्हॉट्सॲप",
+    all: "सर्व"
+  },
+  hi: {
+    headerText: "धुले जिले के स्थानीय व्यवसाय खोजें",
+    heroTitle: "अपना धुले, डिजिटल धुले!",
+    heroText: "अपने पास की दुकानें, होटल और सेवाएं खोजें।",
+    heroButton: "अपना व्यवसाय जोड़ें",
+    directoryTitle: "स्थानीय व्यवसाय खोजें",
+    searchPlaceholder: "व्यवसाय, श्रेणी या शहर खोजें...",
+    searchButton: "खोजें",
+    clearButton: "साफ करें",
+    categoryTitle: "व्यवसाय की श्रेणियां",
+    joinTitle: "क्या आप स्थानीय व्यवसाय के मालिक हैं?",
+    joinText: "अपना व्यवसाय दर्ज करें और अधिक ग्राहकों तक पहुंचें।",
+    joinButton: "अभी रजिस्टर करें",
+    registerNav: "व्यवसाय रजिस्टर करें",
+    loading: "मंजूर व्यवसाय लोड हो रहे हैं...",
+    empty: "अभी कोई मंजूर व्यवसाय उपलब्ध नहीं है।",
+    error: "व्यवसाय लोड नहीं हो सके। कृपया फिर से प्रयास करें।",
+    noResults: "कोई मेल खाता व्यवसाय नहीं मिला।",
+    call: "कॉल करें",
+    whatsapp: "व्हाट्सऐप",
+    all: "सभी"
+  }
 };
 
+let businesses = [];
+let selectedCategory = "All";
+let currentLanguage = "en";
+
 function changeLanguage() {
-const lang = translations[document.getElementById('language').value];
-document.getElementById('heading').innerHTML=lang.heading;
-document.getElementById('subtitle').textContent=lang.subtitle;
-document.getElementById('searchBtn').textContent=lang.search;
-document.getElementById('categoryHeading').textContent=lang.category;
-document.getElementById('businessHeading').textContent=lang.business;
-document.getElementById('registerHeading').textContent=lang.register;
-document.getElementById('registerIntro').textContent=lang.intro;
-document.getElementById('owner').placeholder=lang.owner;
-document.getElementById('businessName').placeholder=lang.name;
-document.getElementById('city').placeholder=lang.city;
-document.getElementById('phone').placeholder=lang.phone;
-document.getElementById('description').placeholder=lang.description;
-document.getElementById('submitBtn').textContent=lang.submit;
-document.getElementById('privacyNote').textContent=lang.privacy;
-document.getElementById('demoNote').textContent=lang.note;
-for(let i=1;i<=8;i++) document.getElementById('cat'+i).textContent=lang.cats[i-1];
+  currentLanguage = document.getElementById("languageSelect").value;
+  const t = translations[currentLanguage];
+
+  document.getElementById("headerText").textContent = t.headerText;
+  document.getElementById("heroTitle").textContent = t.heroTitle;
+  document.getElementById("heroText").textContent = t.heroText;
+  document.getElementById("heroButton").textContent = t.heroButton;
+  document.getElementById("directoryTitle").textContent = t.directoryTitle;
+  document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+  document.getElementById("searchButton").textContent = t.searchButton;
+  document.getElementById("clearButton").textContent = t.clearButton;
+  document.getElementById("categoryTitle").textContent = t.categoryTitle;
+  document.getElementById("joinTitle").textContent = t.joinTitle;
+  document.getElementById("joinText").textContent = t.joinText;
+  document.getElementById("joinButton").textContent = t.joinButton;
+  document.getElementById("registerNav").textContent = t.registerNav;
+  document.getElementById("tagline").textContent =
+    currentLanguage === "en" ? "आपलं धुळे, डिजिटल धुळे!" :
+    currentLanguage === "hi" ? "अपना धुले, डिजिटल धुले!" :
+    "आपलं धुळे, डिजिटल धुळे!";
+
+  renderCategories();
+  searchBusinesses();
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let insideQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const next = text[i + 1];
+
+    if (char === '"' && insideQuotes && next === '"') {
+      cell += '"';
+      i++;
+    } else if (char === '"') {
+      insideQuotes = !insideQuotes;
+    } else if (char === "," && !insideQuotes) {
+      row.push(cell);
+      cell = "";
+    } else if ((char === "\n" || char === "\r") && !insideQuotes) {
+      if (char === "\r" && next === "\n") i++;
+      row.push(cell);
+      if (row.some(value => value.trim() !== "")) rows.push(row);
+      row = [];
+      cell = "";
+    } else {
+      cell += char;
+    }
+  }
+
+  row.push(cell);
+  if (row.some(value => value.trim() !== "")) rows.push(row);
+
+  return rows;
+}
+
+function normalizeHeader(value) {
+  return String(value || "")
+    .replace(/^\uFEFF/, "")
+    .trim()
+    .toLowerCase();
+}
+
+async function loadApprovedBusinesses() {
+  const status = document.getElementById("businessStatus");
+  status.textContent = translations[currentLanguage].loading;
+
+  try {
+    const response = await fetch(CSV_URL, { cache: "no-store" });
+
+    if (!response.ok) {
+      throw new Error("Could not fetch published spreadsheet");
+    }
+
+    const csvText = await response.text();
+    const rows = parseCSV(csvText);
+
+    if (rows.length < 2) {
+      businesses = [];
+      renderCategories();
+      displayBusinesses([]);
+      status.textContent = translations[currentLanguage].empty;
+      return;
+    }
+
+    const headers = rows[0].map(normalizeHeader);
+
+    const findColumn = (names) =>
+      headers.findIndex(header => names.includes(header));
+
+    const columns = {
+      name: findColumn(["business name"]),
+      category: findColumn(["category"]),
+      city: findColumn(["city"]),
+      description: findColumn(["description"]),
+      phone: findColumn(["phone"]),
+      whatsapp: findColumn(["whatsapp"])
+    };
+
+    if (columns.name === -1) {
+      throw new Error("Business Name column not found");
+    }
+
+    businesses = rows.slice(1).map(row => ({
+      name: (row[columns.name] || "").trim(),
+      category: columns.category >= 0 ? (row[columns.category] || "").trim() : "",
+      city: columns.city >= 0 ? (row[columns.city] || "").trim() : "",
+      description: columns.description >= 0 ? (row[columns.description] || "").trim() : "",
+      phone: columns.phone >= 0 ? (row[columns.phone] || "").trim() : "",
+      whatsapp: columns.whatsapp >= 0 ? (row[columns.whatsapp] || "").trim() : ""
+    })).filter(business => business.name);
+
+    renderCategories();
+    searchBusinesses();
+
+    if (businesses.length === 0) {
+      status.textContent = translations[currentLanguage].empty;
+    } else {
+      status.textContent = "";
+    }
+
+  } catch (error) {
+    console.error("Dhule Digital loading error:", error);
+    businesses = [];
+    renderCategories();
+    displayBusinesses([]);
+    status.textContent = translations[currentLanguage].error;
+  }
+}
+
+function renderCategories() {
+  const categoryList = document.getElementById("categoryList");
+  categoryList.replaceChildren();
+
+  const t = translations[currentLanguage];
+  const categories = [...new Set(
+    businesses.map(b => b.category).filter(Boolean)
+  )];
+
+  const allButton = document.createElement("button");
+  allButton.className = "category-btn" +
+    (selectedCategory === "All" ? " active" : "");
+  allButton.textContent = t.all;
+  allButton.onclick = () => filterCategory("All");
+  categoryList.appendChild(allButton);
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.className = "category-btn" +
+      (selectedCategory === category ? " active" : "");
+    button.textContent = category;
+    button.onclick = () => filterCategory(category);
+    categoryList.appendChild(button);
+  });
 }
 
 function filterCategory(category) {
-document.getElementById('searchInput').value=category;
-searchBusinesses();
+  selectedCategory = category;
+  renderCategories();
+  searchBusinesses();
 }
 
 function searchBusinesses() {
-const query=document.getElementById('searchInput').value.toLowerCase().trim();
-const saved=JSON.parse(localStorage.getItem('dhuleBusinesses')||'[]');
-const list=document.getElementById('businessList');
-const matches=saved.filter(b=>
-(b.name+' '+b.category+' '+b.city+' '+b.description).toLowerCase().includes(query)
-);
-list.innerHTML='';
-if(matches.length===0) {
-list.innerHTML='<p>No approved matching businesses yet. Try another search.</p>';
-return;
-}
-matches.forEach(b=>{
-const card=document.createElement('div');
-card.className='business';
-const title=document.createElement('h3');
-title.textContent=b.name;
-const category=document.createElement('p');
-category.textContent=b.category+' • '+b.city;
-const desc=document.createElement('p');
-desc.textContent=b.description||'';
-card.append(title,category,desc);
-list.appendChild(card);
-});
+  const query = document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  const filtered = businesses.filter(business => {
+    const matchesCategory =
+      selectedCategory === "All" ||
+      business.category === selectedCategory;
+
+    const searchableText = [
+      business.name,
+      business.category,
+      business.city,
+      business.description
+    ].join(" ").toLowerCase();
+
+    return matchesCategory && searchableText.includes(query);
+  });
+
+  displayBusinesses(filtered);
 }
 
-document.getElementById('businessForm').addEventListener('submit',function(e){
-e.preventDefault();
-const phone=document.getElementById('phone').value.trim();
-if(!/^[0-9+\-\s]{10,15}$/.test(phone)){
-document.getElementById('formMessage').textContent='Please enter a valid mobile number.';
-return;
+function clearSearch() {
+  document.getElementById("searchInput").value = "";
+  selectedCategory = "All";
+  renderCategories();
+  searchBusinesses();
 }
-const record={
-owner:document.getElementById('owner').value.trim(),
-name:document.getElementById('businessName').value.trim(),
-category:document.getElementById('businessCategory').value,
-city:document.getElementById('city').value.trim(),
-phone:phone,
-description:document.getElementById('description').value.trim(),
-status:'Pending'
-};
-const saved=JSON.parse(localStorage.getItem('dhuleBusinesses')||'[]');
-saved.push(record);
-localStorage.setItem('dhuleBusinesses',JSON.stringify(saved));
-document.getElementById('formMessage').textContent='Thank you! Your demo registration has been saved on this device. It has not been sent to the website administrator.';
-this.reset();
-});
+
+function displayBusinesses(list) {
+  const container = document.getElementById("businessList");
+  const status = document.getElementById("businessStatus");
+  const t = translations[currentLanguage];
+
+  container.replaceChildren();
+
+  if (list.length === 0) {
+    status.textContent = businesses.length === 0
+      ? t.empty
+      : t.noResults;
+    return;
+  }
+
+  status.textContent = "";
+
+  list.forEach(business => {
+    const card = document.createElement("article");
+    card.className = "business-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = business.name;
+    card.appendChild(heading);
+
+    const details = [
+      ["Category", business.category],
+      ["City", business.city],
+      ["Description", business.description]
+    ];
+
+    details.forEach(([label, value]) => {
+      if (value) {
+        const p = document.createElement("p");
+        p.textContent = label + ": " + value;
+        card.appendChild(p);
+      }
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const phone = business.phone.replace(/[^\d+]/g, "");
+    const whatsapp = business.whatsapp.replace(/\D/g, "");
+
+    if (phone) {
+      const callLink = document.createElement("a");
+      callLink.className = "button call-btn";
+      callLink.href = "tel:" + phone;
+      callLink.textContent = t.call;
+      actions.appendChild(callLink);
+    }
+
+    if (whatsapp) {
+      const waLink = document.createElement("a");
+      waLink.className = "button whatsapp-btn";
+      waLink.href = "https://wa.me/" + whatsapp;
+      waLink.target = "_blank";
+      waLink.rel = "noopener";
+      waLink.textContent = t.whatsapp;
+      actions.appendChild(waLink);
+    }
+
+    if (actions.children.length > 0) {
+      card.appendChild(actions);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+loadApprovedBusinesses();
 </script>
+
 </body>
   </html>
